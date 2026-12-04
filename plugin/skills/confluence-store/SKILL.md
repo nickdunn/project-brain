@@ -45,7 +45,7 @@ Read `Brain config` first on every session. It holds the Jira project key, ticke
 
 ## 3. Read
 
-Use `getConfluencePage` with `contentFormat: "markdown"`. Keep the body you read as `base`. Reads do **not** return a version number, so `base` is how you detect changes.
+Use `getConfluencePage` with `contentFormat: "html"`, so status lozenges, panels, expands and macros survive a read. (Markdown flattens them.) Keep the body you read as `base`. Reads do **not** return a version number, so `base` is how you detect changes.
 
 ## 4. Write (optimistic locking)
 
@@ -54,18 +54,18 @@ The MCP's update call takes no version argument, and reads show no version, so c
 1. Read the page; keep its body as `base`.
 2. Build the new body from `base` plus your change.
 3. **Immediately before saving**, read the page again. If its body differs from `base`, someone else edited it: merge their changes with yours (keep both; if the same text conflicts, ask the person), and treat the new body as `base`.
-4. Save with `updateConfluencePage` (`contentFormat: "markdown"`, a short `versionMessage` such as "Glossary: added Customer"). The response carries the new version number.
+4. Save with `updateConfluencePage` (`contentFormat: "html"`, a short `versionMessage` such as "Glossary: added Customer"). The response carries the new version number.
 5. If the version number returned is more than one above what the previous save or create returned, someone saved in between: re-read and repair if their changes were lost.
 
-Markdown is converted to Confluence's format on save, so the body you read back can differ in whitespace from what you wrote. Compare against a fresh read, never against your own draft.
+HTML is converted to Confluence's format on save, so the body you read back can differ in whitespace from what you wrote. Compare against a fresh read, never against your own draft. When editing, change only the affected nodes and keep everything else (including macros and any `data-local-id`) exactly as read; never round-trip a page through markdown.
 
-New pages: `createConfluencePage` with `parentId` set to the container (or root, for the five fixed pages), `spaceId` from step 1, `contentFormat: "markdown"`. Publish directly; version history is the undo.
+New pages: `createConfluencePage` with `parentId` set to the container (or root, for the five fixed pages), `spaceId` from step 1, `contentFormat: "html"`. Publish directly; version history is the undo.
 
 ## 5. Boundary rules (always)
 
 - **Write only under the root page.** Read anywhere in the space.
 - **Never move, rename or delete** a page a person created by hand. Don't pass `parentId` or `title` to an update unless you created that page this session.
-- **Never delete anything.** To retire a page, prepend `> **Superseded** by [<new title>](<url>)` to its body. Keep its title and place in the tree. Only do this to pages you created.
+- **Never delete anything.** To retire a page, prepend `<div data-type="panel-warning"><p><strong>Superseded</strong> by <a href="<url>"><new title></a></p></div>` to its body. Keep its title and place in the tree. Only do this to pages you created.
 - Never write personal output (notes, summaries of the chat) to Confluence.
 
 ## 6. Jira
@@ -74,7 +74,19 @@ Use the Jira key, hierarchy and label names from `Brain config`. Create issues w
 
 ## Content format
 
-Markdown only. No live Jira macros. Jira references on a spec page are a static list of links.
+Write **HTML**, following the Atlassian MCP's `getContentFormatGuide` (call it for `createConfluencePage` or `updateConfluencePage` if unsure of a pattern). Do not use Confluence storage XML (`<ac:structured-macro>` and friends); it renders as raw text. The templates in the other project-brain skills are shown as markdown for readability: write them as HTML, with `#` headings as `<h1>`/`<h2>` and so on.
+
+House style:
+
+- **Status** (DECIDED, ASSUMED, UNKNOWN, OPEN, CLOSED, Draft, Done) is a status lozenge: `<span data-type="status" data-color="green" data-status-style="bold">DECIDED</span>`. Colours: green for decided or done, yellow for assumed or open, red for unknown or blocked, neutral for closed, parked or TBC.
+- **Draft or caveat banners** are a panel: `<div data-type="panel-note">`; use `panel-warning` for pending work and `panel-error` for an unresolved contradiction. A panel cannot hold a table.
+- **Specs** start with the banner, then a table of contents macro (`toc`, `minLevel` 2, `maxLevel` 2). Put long reference material (evidence, sources, workbook changes) in `<details><summary>` expands under a `Reference` heading, after the decisions and open questions.
+- **Actions** are task lists: `<ul data-type="task-list">`.
+- **Links to other brain pages** are inline smart links: `<a href="<url>" data-card-appearance="inline"></a>`.
+- **Dates** use `<time datetime="YYYY-MM-DD">`.
+- **Tables** that are wide get `data-layout="full-width"`.
+
+No live Jira macros. Jira references on a spec page are a static list of links.
 
 ## Known limits of the Atlassian MCP
 

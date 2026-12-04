@@ -18,7 +18,7 @@ Turn one existing Confluence page into a project brain. Follow [confluence-store
    - Ticket hierarchy. Default: **Spec = Epic, slices = Story**. Verify those issue types exist in the project (`getJiraProjectIssueTypesMetadata`); if not, ask what to use.
    - Triage label names. Default: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
 
-4. **Create the five child pages** under the root, in markdown:
+4. **Create the five child pages** under the root, in HTML (the bodies below are shown as markdown for readability; see the store's content format):
 
    | Title | Role | Starting body |
    |---|---|---|
