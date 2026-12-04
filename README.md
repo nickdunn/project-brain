@@ -28,9 +28,10 @@ One named engineer owns this plugin and merges upstream changes into the four fo
 
 ## Status
 
-`0.1.0`. Tested against a sandbox root page (2026-12-04): setup, page creation and update work with markdown bodies. Findings:
+`0.1.0`. Tested against a sandbox root page (2026-12-04): setup, page creation and update work. Pages are written as HTML, so specs can use status lozenges, panels, a table of contents and expands. Findings:
 
-- Markdown bodies are accepted and converted cleanly, tables included.
+- Markdown bodies are accepted and converted cleanly, tables included, but lose status lozenges, panels and macros, so the store now writes HTML.
+- HTML bodies with status lozenges, panels, task lists, smart links and expands were accepted on create and update. A table of contents macro and the rendered look still need checking in Confluence.
 - The Rovo MCP has no add-label tool, so lookup uses the page IDs on Brain config, then titles.
 - Reads return no version number and updates take none, so the store compares page content before saving. Create and update responses do return the new version.
 - CQL search lags for a short while after pages are created.
