@@ -1,0 +1,16 @@
+{
+  "name": "project-brain-marketplace",
+  "owner": {
+    "name": "Project Brain maintainers"
+  },
+  "description": "Project Brain: discovery, specs and tickets on Confluence and Jira.",
+  "plugins": [
+    {
+      "name": "project-brain",
+      "source": "./plugin",
+      "description": "Matt Pocock's grilling, spec and ticket skills, adapted to use a Confluence page tree as the shared source of truth and Jira for tickets.",
+      "category": "productivity",
+      "keywords": ["confluence", "jira", "discovery", "specs", "grilling"]
+    }
+  ]
+}
