@@ -36,12 +36,18 @@ A wide mechanical change that touches everything is the exception: sequence it a
 
 Present the breakdown as a numbered list. For each ticket show **Title**, **Blocked by**, **What it delivers**. Ask whether the granularity feels right, whether the blocking edges are correct, and whether any tickets should merge or split. Iterate until approved.
 
+Also ask which **Jira Team** the tickets should be assigned to. Always ask, every run: don't guess it or reuse an earlier answer.
+
 ### 4. Publish to Jira
 
-1. Create the **spec ticket** (the spec issue type from config; default Epic) titled as the spec, with the spec page link in its description. Skip if one already exists.
-2. Create one issue per slice (slice issue type; default Story), blockers first, with the spec ticket as parent. Use the template below. Apply the triage label the person chose; default to the config's `ready-for-agent` label for tickets fit for an agent, `ready-for-human` otherwise.
-3. Set blocking edges with `createIssueLink` using the project's "Blocks" link type (check `getIssueLinkTypes`).
-4. Do NOT close or modify any other issue.
+1. Create the **epic that maps to the spec** (the spec issue type from config; default Epic), titled as the spec, with the spec page link in its description. Skip if one already exists.
+2. Create one issue per slice (slice issue type; default Story), blockers first, each assigned to the epic as its parent. Use the template below. Apply the config's `needs-triage` label to every story. It means the story is ready for an engineer to grill with technical detail. Don't apply the `ready-for-agent` or `ready-for-human` labels.
+3. Set the Jira Team the person gave on the epic and on every story.
+4. Leave the status alone. New tickets start as **Not Ready**, the project default, so don't set it. Never transition a ticket; the team moves it on after refinement.
+5. Set blocking edges with `createIssueLink` using the project's "Blocks" link type (check `getIssueLinkTypes`).
+6. Do NOT close or modify any other issue.
+
+Write ticket bodies in **markdown**, not Jira wiki markup, and send them with the content format set to markdown. Use headings so each ticket reads easily.
 
 <issue-template>
 
@@ -58,9 +64,21 @@ The end-to-end behaviour this ticket makes work, from the user's perspective.
 - [ ] Criterion 1
 - [ ] Criterion 2
 
+## Testing notes
+
+How to verify the ticket: scenarios, data and edge cases worth checking. Include where possible; omit only when there is nothing useful to say.
+
+## Out of scope
+
+What this ticket deliberately does not cover, including anything left to another ticket or parked in the spec. Write "Nothing identified" when there is none.
+
 ## Blocked by
 
 References to blocking tickets, or "None (can start immediately)". Omit when set as links.
+
+---
+
+_This story was created with Claude._
 
 </issue-template>
 
