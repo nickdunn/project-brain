@@ -36,9 +36,26 @@ A wide mechanical change that touches everything is the exception: sequence it a
 
 Present the breakdown as a numbered list. For each ticket show **Title**, **Blocked by**, **What it delivers**. Ask whether the granularity feels right, whether the blocking edges are correct, and whether any tickets should merge or split. Iterate until approved.
 
-Also ask which **Jira Team** the tickets should be assigned to. Always ask, every run: don't guess it or reuse an earlier answer.
+If you will publish the tickets yourself (4B), also ask which **Jira Team** to assign them to. Always ask, every run: don't guess it or reuse an earlier answer. If the organisation skill takes over (4A), leave the team to it.
 
-### 4. Publish to Jira
+### 4. Choose how to publish
+
+Before creating anything, check whether an organisation-level skill for formatting and publishing Jira tickets is installed. Look through the skills available this session for one whose description covers creating Jira tickets or stories in a controlled format for the right project and team. Don't assume a name.
+
+- **One or more candidates:** ask the person which route to take, listing each candidate and "Publish it myself". Never choose for them, and never hand off to a skill they haven't picked. If a candidate looks like it covers a different project or ticket type, still list it and say why it may not fit.
+- **None installed:** say so in one line and go to **4B** without asking.
+- **They opt out:** go to **4B**.
+
+#### 4A. Hand off to the organisation skill
+
+The skill they chose owns the ticket format, project, team, labels and status. Don't apply the rules in 4B.
+
+1. Invoke the skill for each approved slice, giving it the title, what it delivers, acceptance criteria, any testing notes and out-of-scope details, the blocking edges, and the spec page link. Say the stories belong to the epic that maps to the spec, and let the skill create or find it.
+2. Collect the ticket keys and links it returns. If it didn't set the blocking edges, set them with `createIssueLink` using the project's "Blocks" link type (check `getIssueLinkTypes`).
+3. Run step 5 with those keys.
+4. If the skill fails or the person abandons it part-way, check which tickets already exist before doing anything else, then ask whether to continue with 4B. Never publish the same slice twice.
+
+#### 4B. Publish it yourself
 
 1. Create the **epic that maps to the spec** (the spec issue type from config; default Epic), titled as the spec, with the spec page link in its description. Skip if one already exists.
 2. Create one issue per slice (slice issue type; default Story), blockers first, each assigned to the epic as its parent. Use the template below. Apply the config's `needs-triage` label to every story. It means the story is ready for an engineer to grill with technical detail. Don't apply the `ready-for-agent` or `ready-for-human` labels.
