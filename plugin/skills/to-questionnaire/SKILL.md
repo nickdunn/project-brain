@@ -1,11 +1,11 @@
 ---
 name: to-questionnaire
-description: Turn a decision you can't fully answer into a questionnaire page on Confluence for someone else to fill in.
+description: Turn a decision you can't fully answer into a questionnaire page for someone else to fill in.
 disable-model-invocation: true
 upstream-base: mattpocock/skills@e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1 skills/productivity/to-questionnaire
 ---
 
-Turn something the person can't answer alone into a **questionnaire**: a Confluence page the recipient fills in directly on the page, async or together in a meeting. The recipient holds knowledge the person lacks; the questionnaire pulls it out.
+Turn something the person can't answer alone into a **questionnaire**: a page the recipient fills in directly on the page, async or together in a meeting. The recipient holds knowledge the person lacks; the questionnaire pulls it out.
 
 Load [confluence-store](../confluence-store/SKILL.md) first.
 
@@ -15,7 +15,7 @@ Load [confluence-store](../confluence-store/SKILL.md) first.
 
 2. **What do you need back?** Ask, in one exchange, the specific decisions or facts needed. Done when you have a concrete list of what the person must walk away able to decide.
 
-3. **Write the questionnaire.** Draft questions aimed at the gap, following the structure below. Create a child page under the **Questionnaires** page, titled `<topic> questionnaire`, and report its link. Tell the person to share the page link with the recipient (the recipient needs Confluence access and edit rights to answer on the page). Done when the page exists and every item named in step 2 is covered.
+3. **Write the questionnaire.** Draft questions aimed at the gap, following the structure below. Create a child page under the **Questionnaires** page, titled `<topic> questionnaire`, and report its link. Tell the person to share the page link with the recipient (the recipient needs access and edit rights to the page to answer on it). Done when the page exists and every item named in step 2 is covered.
 
 ## Page structure
 

@@ -5,3 +5,5 @@ disable-model-invocation: true
 ---
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
+
+Queue glossary changes and decisions as the session goes, and flush them to the store once at the end, as `domain-modeling` describes. Don't pause between rounds of questions to save.

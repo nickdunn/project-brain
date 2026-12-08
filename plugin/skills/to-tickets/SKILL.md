@@ -7,7 +7,7 @@ upstream-base: mattpocock/skills@e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1 skills
 
 # To Tickets
 
-Break a spec into **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it. Tickets go to Jira; the spec stays on Confluence.
+Break a spec into **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it. Tickets go to Jira; the spec stays in the brain.
 
 Load [confluence-store](../confluence-store/SKILL.md) first. If the project isn't set up, tell the person to run `setup-project-brain`.
 
@@ -70,7 +70,7 @@ Write ticket bodies in **markdown**, not Jira wiki markup, and send them with th
 
 ## Spec
 
-Link to the spec page on Confluence.
+Link to the spec page.
 
 ## What to build
 

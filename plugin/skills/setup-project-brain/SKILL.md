@@ -1,15 +1,15 @@
 ---
 name: setup-project-brain
-description: Set up a Project Brain under an existing Confluence page. Creates the config, glossary, decisions, specs and questionnaires pages and records the Jira project and ticket hierarchy. Anyone can run it.
+description: Set up a Project Brain under an existing root page. Creates the config, glossary, decisions, specs and questionnaires pages and records the Jira project and ticket hierarchy. Anyone can run it.
 ---
 
 # Set up a Project Brain
 
-Turn one existing Confluence page into a project brain. Follow [confluence-store](../confluence-store/SKILL.md) for every read and write.
+Turn one existing page into a project brain. Follow [confluence-store](../confluence-store/SKILL.md) for every read and write.
 
 ## Process
 
-1. **Get the root page URL.** Ask for it if not given. Read the page with `getConfluencePage`. Confirm with the person: "I'll create five pages under *<title>* in the *<space>* space. OK?"
+1. **Get the root page URL.** Ask for it if not given, and read the root page through the store. Confirm with the person: "I'll create five pages under *<title>* in the *<space>* space. OK?"
 
 2. **Check for an existing brain.** List the root's children. If any of the five titles below already exist, don't recreate them: report what's there and fill only gaps. Never rename or move existing pages.
 
@@ -46,6 +46,6 @@ Turn one existing Confluence page into a project brain. Follow [confluence-store
 
    Create Config last so it can list the other pages' IDs. The IDs let the store find pages without labels.
 
-5. **Labels.** The Atlassian MCP can't add labels. Tell the person: "Optional: add the labels `brain-config`, `brain-glossary`, `brain-adr`, `brain-spec`, `brain-questionnaire` (and `project-brain-root` on the root) to those pages by hand. The brain works without them."
+5. **Labels.** The store can't add labels. Tell the person: "Optional: add the labels `brain-config`, `brain-glossary`, `brain-adr`, `brain-spec`, `brain-questionnaire` (and `project-brain-root` on the root) to those pages by hand. The brain works without them."
 
 6. **Report** the five page links, and remind the person that repos can opt in by adding `Project brain: <root URL>` to `docs/agents/domain.md`.

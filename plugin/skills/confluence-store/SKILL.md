@@ -61,6 +61,19 @@ Markdown is converted to Confluence's format on save, so the body you read back 
 
 New pages: `createConfluencePage` with `parentId` set to the container (or root, for the five fixed pages), `spaceId` from step 1, `contentFormat: "markdown"`. Publish directly; version history is the undo.
 
+### Queue writes in an interactive session, flush once
+
+Each read, merge and save is slow. In an interactive session (a grilling, for example), don't write between rounds of questions. Read what you need once at the start, then keep the changes in context as a **queue**: the final text of each changed row or section, and the title and full body of each new page. Check new input against what you read plus the queue, so something settled earlier in the session counts as settled.
+
+Flush the queue once, when the calling skill says the session is finished or the person says they're stopping or leaving:
+
+1. Show the queue as one short list. Let the person correct or drop items.
+2. For each page being edited, read it again, merge **all** its queued changes into one body, and save once, following steps 1 to 5 above. Keep other people's edits.
+3. For new pages that are numbered (decisions), read the container's children at flush time, find the highest number, and number upwards from there.
+4. Report what was written, with links. Write nothing if the queue is empty.
+
+If the session may end abruptly, the queue is lost, so offer to flush as soon as the person signals they're done. A skill can opt out of queuing when a write must land immediately.
+
 ## 5. Boundary rules (always)
 
 - **Write only under the root page.** Read anywhere in the space.
