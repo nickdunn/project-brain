@@ -1,6 +1,6 @@
 # Glossary Format
 
-The glossary is **one Confluence page** (the page titled *Glossary* under the project root), written as a markdown table.
+The glossary is **one page** (the page titled *Glossary* under the project root), written as a markdown table.
 
 ```md
 # Glossary

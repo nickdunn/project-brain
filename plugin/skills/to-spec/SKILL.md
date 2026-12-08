@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec page on the project's Confluence brain: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec page in the project brain: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 upstream-base: mattpocock/skills@e4d08bbd9e963d9c2ffabefe892a6b2e7f3d1ed1 skills/engineering/to-spec
 ---
